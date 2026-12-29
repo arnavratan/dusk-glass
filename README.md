@@ -2,7 +2,7 @@
 
 A dark theme with see-through, floating panes over a wallpaper. Menus, dialogs and buttons stay near-solid so they are always readable.
 
-![Dusk Glass](screenshot.png)
+![Dusk Glass: notes on floating glass panes over a silk wallpaper](screenshot.png)
 
 - Floating panes with adjustable opacity, gap and glow
 - A built-in dusk forest wallpaper, or your own with the companion plugin
@@ -12,15 +12,13 @@ A dark theme with see-through, floating panes over a wallpaper. Menus, dialogs a
 
 ## Use your own wallpaper
 
-The picture above is the built-in wallpaper. With the free companion plugin, [Dusk Glass Wallpaper](https://github.com/arnavratan/dusk-glass-wallpaper), you can upload any picture you like, and the theme's colours change to match it.
+Add any picture with the free companion plugin, [Dusk Glass Wallpaper](https://github.com/arnavratan/dusk-glass-wallpaper). The accent, heading and link colours change to match it.
 
-| Desert dunes | Northern lights |
-|---|---|
-| ![Dusk Glass over desert dunes, with warm orange accents](images/dunes.png) | ![Dusk Glass over northern lights, with blue and green accents](images/aurora.png) |
+![Dusk Glass over an alpine sunrise, with violet and coral accents](assets/alpine.jpg)
 
-On a bright picture, the panes darken so text stays readable:
+![Dusk Glass over a nebula, with blue and pink accents](assets/nebula.jpg)
 
-![Dusk Glass over a bright morning sky](images/morning.png)
+The wallpapers shown here are examples added with the plugin. On its own, the theme comes with a drawn forest at dusk.
 
 ## Install
 

@@ -501,48 +501,55 @@ body {
   background-repeat: no-repeat;
 }
 
+/* About ":not(#dg)" in the selectors below: nothing has that id, so it changes nothing about what they
+   match. It makes them strong enough to win over Obsidian's own rules without !important, which means
+   a CSS snippet can still override any of them with !important. */
 /* Everything structural is see-through; only panes, menus and dialogs have glass */
-.app-container,
-.horizontal-main-container,
-.workspace,
-.workspace-split,
-.workspace-split.mod-root,
-.workspace-ribbon,
-.workspace-ribbon.mod-left,
-.workspace-ribbon.mod-right,
-.titlebar,
-.titlebar-inner,
-.status-bar,
-.workspace-tab-header-container,
-.workspace-tab-container,
-.workspace-leaf,
-.workspace-leaf-content,
-.workspace-leaf-content[data-type],
-.view-content,
-.view-header,
-.sidebar-toggle-button,
-.workspace-sidedock-vault-actions {
-  background: transparent !important;
+.app-container:not(#dg),
+.horizontal-main-container:not(#dg),
+.workspace:not(#dg),
+.workspace-split:not(#dg),
+.workspace-split:not(#dg).mod-root,
+.workspace-ribbon:not(#dg),
+.workspace-ribbon:not(#dg).mod-left,
+.workspace-ribbon:not(#dg).mod-right,
+.titlebar:not(#dg),
+.titlebar-inner:not(#dg),
+.status-bar:not(#dg),
+.workspace-tab-header-container:not(#dg),
+.workspace-tab-container:not(#dg),
+.workspace-leaf:not(#dg),
+.workspace-leaf-content:not(#dg),
+.workspace-leaf-content:not(#dg)[data-type],
+.view-content:not(#dg),
+.view-header:not(#dg),
+.sidebar-toggle-button:not(#dg),
+.workspace-sidedock-vault-actions:not(#dg) {
+  background: transparent;
 }
 
 /* ---------- 3. Panes (glass windows) ---------- */
 .workspace-tabs {
-  background: var(--dg-pane) !important;
   -webkit-backdrop-filter: blur(var(--dg-glass-blur)) saturate(1.25);
   backdrop-filter: blur(var(--dg-glass-blur)) saturate(1.25);
 }
-:is(.mod-left-split, .mod-primary-split, .mod-right-split, .mod-secondary-split) .workspace-tabs {
-  background: var(--dg-side) !important;
+.workspace-tabs:not(#dg) {
+  background: var(--dg-pane);
+}
+:not(#dg):is(.mod-left-split, .mod-primary-split, .mod-right-split, .mod-secondary-split) .workspace-tabs {
+  background: var(--dg-side);
 }
 
 /* On the desktop the glass sits on its own layer behind the pane's content. A blur on the pane itself
    stops blur from working on anything inside it, such as Media Library's search and filter bars.
    The containment keeps Obsidian's pinned sidebar button inside its pane, as the blur used to. */
 body:not(.is-mobile) .workspace-tabs {
-  background: transparent !important;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   contain: layout;
+}
+body:not(#dg):not(.is-mobile) .workspace-tabs {
+  background: transparent;
 }
 body:not(.is-mobile) .workspace-tabs::before {
   content: "";
@@ -577,8 +584,8 @@ body.dg-floating:not(.is-mobile) .workspace-split.mod-vertical > .workspace-tabs
   align-self: stretch;
 }
 /* Each floating pane has its own border, so the divider lines Obsidian draws inside it go. */
-body.dg-floating:not(.is-mobile) .workspace-leaf-resize-handle {
-  border-color: transparent !important;
+body:not(#dg).dg-floating:not(.is-mobile) .workspace-leaf-resize-handle {
+  border-color: transparent;
 }
 body.dg-floating:not(.is-mobile) .workspace-ribbon.mod-left {
   margin: calc(var(--dg-gap) / 2) 0 calc(var(--dg-gap) / 2) calc(var(--dg-gap) / 2);
@@ -622,21 +629,30 @@ body.dg-floating.mod-macos.is-hidden-frameless:not(.is-mobile, .is-popout-modal,
 body.dg-floating.mod-macos.show-ribbon:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) {
   margin: calc(var(--dg-gap) / 2) 0 calc(var(--dg-gap) / 2) calc(var(--dg-gap) / 2);
   padding-top: 58px; /* start the icons below the tab row */
-  background: var(--dg-side) !important;
   -webkit-backdrop-filter: blur(var(--dg-glass-blur)) saturate(1.25);
   backdrop-filter: blur(var(--dg-glass-blur)) saturate(1.25);
   border: 1px solid var(--dg-border);
   border-right: 0;
   border-radius: var(--radius-l) 0 0 var(--radius-l);
 }
-body.dg-floating.mod-macos.show-ribbon:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary).is-collapsed {
-  background: var(--dg-pane) !important;
+body:not(#dg).dg-floating.mod-macos.show-ribbon:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) {
+  background: var(--dg-side);
+}
+body:not(#dg).dg-floating.mod-macos.show-ribbon:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary).is-collapsed {
+  background: var(--dg-pane);
+}
+/* With Obsidian's translucent window setting on, it clears the ribbon's colour, but not an image */
+body:not(#dg).is-translucent.dg-floating.mod-macos.show-ribbon:not(.is-mobile, .is-fullscreen) .workspace-ribbon:is(.mod-left, .mod-primary) {
+  background-image: linear-gradient(var(--dg-side), var(--dg-side));
+}
+body:not(#dg).is-translucent.dg-floating.mod-macos.show-ribbon:not(.is-mobile, .is-fullscreen) .workspace-ribbon:is(.mod-left, .mod-primary).is-collapsed {
+  background-image: linear-gradient(var(--dg-pane), var(--dg-pane));
 }
 /* Pop-out windows have no ribbon to join, so their first pane keeps its left edge. */
 body.dg-floating.mod-macos.show-ribbon:not(.is-mobile) :is(
   :is(.mod-left-split, .mod-primary-split) .workspace-tabs,
   .mod-root:where(:not(.workspace-window)) .workspace-tabs.mod-top-left-space,
-  .mod-root:where(:not(.workspace-window)) .workspace-split.mod-horizontal:has(> .workspace-tabs.mod-top-left-space) > .workspace-tabs
+  .mod-root:where(:not(.workspace-window)) .workspace-split.mod-horizontal > .workspace-tabs.mod-top-left-space ~ .workspace-tabs
 ) {
   margin-left: 0;
   border-left: 0;
@@ -657,14 +673,28 @@ body.dg-floating.mod-macos.show-ribbon:not(.is-mobile) .workspace-split.mod-prim
   border-top-color: var(--dg-border-soft);
   border-bottom-right-radius: var(--radius-l);
 }
-body.dg-floating.mod-macos.show-ribbon:not(.is-mobile) .mod-primary-split:has(> .workspace-sidedock-vault-profile) > .workspace-tabs:not(:has(~ .workspace-tabs)) {
+body.dg-floating.mod-macos.show-ribbon:not(.is-mobile) .workspace-split.mod-primary-split > .workspace-tabs:nth-last-child(1 of .workspace-tabs) {
   margin-bottom: 0;
   border-bottom: 0;
   border-bottom-right-radius: 0;
 }
-/* The ribbon's outline follows the pane it is joined to */
-body.dg-glow.dg-floating.mod-macos.show-ribbon:not(.is-mobile):has(.workspace-tabs.mod-top-left-space.mod-active) .workspace-ribbon:is(.mod-left, .mod-primary) {
-  border-color: color-mix(in srgb, var(--dg-accent) 55%, transparent);
+/* The outline of the active pane carries on around the ribbon it is joined to. The pane draws that
+   part itself, over the ribbon, and clicks pass through it. */
+body.dg-glow.dg-floating.mod-macos.show-ribbon:not(.is-mobile) .workspace-tabs.mod-top-left-space.mod-active {
+  z-index: calc(var(--layer-sidedock) + 1);
+}
+body.dg-glow.dg-floating.mod-macos.show-ribbon:not(.is-mobile) .workspace-tabs.mod-top-left-space.mod-active::after {
+  content: "";
+  position: absolute;
+  inset: -1px 100% -1px calc(var(--ribbon-width) * -1);
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--dg-accent) 55%, transparent);
+  border-width: 1px 0 0 1px;
+  border-radius: var(--radius-l) 0 0 0;
+}
+body.dg-glow.dg-floating.mod-macos.show-ribbon:not(.is-mobile) .mod-root .workspace-tabs.mod-top-left-space.mod-active:nth-last-child(1 of .workspace-tabs)::after {
+  border-bottom-width: 1px;
+  border-bottom-left-radius: var(--radius-l);
 }
 body:not(.dg-floating) .workspace-tabs {
   border: 0;
@@ -720,13 +750,13 @@ body:not(.is-mobile) .workspace-leaf-resize-handle:hover {
 }
 /* The open tab: filled and outlined in the accent colour. Obsidian's own rule for it is more
    specific than a plain selector, so this one is too (and the sidebars' tab icons get it as well). */
-.workspace-tab-header-container .workspace-tab-header.is-active {
-  background-color: color-mix(in srgb, var(--dg-accent) 28%, transparent) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dg-accent) 50%, transparent) !important;
+.workspace-tab-header-container:not(#dg) .workspace-tab-header.is-active {
+  background-color: color-mix(in srgb, var(--dg-accent) 28%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dg-accent) 50%, transparent);
 }
-.workspace-tabs:not(.mod-active) .workspace-tab-header-container .workspace-tab-header.is-active {
-  background-color: color-mix(in srgb, var(--dg-accent) 15%, transparent) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dg-accent) 26%, transparent) !important;
+.workspace-tabs:not(#dg):not(.mod-active) .workspace-tab-header-container .workspace-tab-header.is-active {
+  background-color: color-mix(in srgb, var(--dg-accent) 15%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dg-accent) 26%, transparent);
 }
 .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
   background-color: transparent;
@@ -1151,12 +1181,16 @@ body .syn-overlay-panel {
 }
 body .synapse-root :is(.syn-pop, .jr-picker),
 body .syn-overlay-panel {
-  border-color: var(--dg-window-line) !important;
   border-radius: var(--radius-l);
 }
+body:not(#dg) .synapse-root :is(.syn-pop, .jr-picker),
+body:not(#dg) .syn-overlay-panel {
+  border-color: var(--dg-window-line);
+}
 /* The journal's year page opens over the page you were reading and has the same glass. So that the
-   text underneath does not show through it, that page is hidden while the year is open. */
-body .synapse-root .jr-main:has(> .jr-year) > :not(.jr-year) {
+   text underneath does not show through it, that page is hidden while the year is open. The year
+   is added after the page, so the page is then no longer the last thing in the journal. */
+body .synapse-root .jr-main > :is(.jr-paged, .jr-scroll):not(:last-child) {
   visibility: hidden;
 }
 /* Headers that stay put while content scrolls underneath them */
@@ -1219,49 +1253,53 @@ body.is-mobile {
    elements that slide in and out, and a blurred pane that slides over the drawer samples the
    drawer's dark fill. So on phones the panes and drawers get NO backdrop-filter; their tint is
    already a translucent colour. The drawers are also isolated on their own layer. */
-body.is-mobile .workspace-tabs {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+body:not(#dg).is-mobile .workspace-tabs {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 /* The drawer element itself paints nothing. Obsidian animates the drawer's contents, so the
    fill lives on the inner element and moves with it instead of appearing at full size first.
    (No transform on the drawer: that would override Obsidian's own slide animation.) */
 body.is-mobile .workspace-drawer {
-  background: transparent !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
   border-color: var(--dg-border);
 }
+body:not(#dg).is-mobile .workspace-drawer {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
 body.is-mobile .workspace-drawer-inner {
+  animation: dg-drawer-fill 260ms ease-out both;
+}
+body:not(#dg).is-mobile .workspace-drawer-inner {
   /* Sidebar tint over an extra dimming layer */
   background:
     linear-gradient(var(--dg-side), var(--dg-side)),
     linear-gradient(
       color-mix(in srgb, var(--dg-dim-color) var(--dg-m-side-dim), transparent),
       color-mix(in srgb, var(--dg-dim-color) var(--dg-m-side-dim), transparent)
-    ) !important;
-  animation: dg-drawer-fill 260ms ease-out both;
+    );
 }
 @keyframes dg-drawer-fill {
   from { background-color: transparent; opacity: 0; }
   to { opacity: 1; }
 }
-body.is-mobile .workspace-drawer-backdrop {
-  background: transparent !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+body:not(#dg).is-mobile .workspace-drawer-backdrop {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
-body.is-mobile .workspace-drawer-active-tab-container,
-body.is-mobile .workspace-drawer-tab-container,
-body.is-mobile .workspace-drawer-header,
-body.is-mobile .workspace-drawer-vault-actions,
-body.is-mobile .workspace-drawer .workspace-leaf,
-body.is-mobile .workspace-drawer .workspace-leaf-content,
-body.is-mobile .workspace-drawer .nav-header,
-body.is-mobile .workspace-drawer .nav-buttons-container,
-body.is-mobile .workspace-drawer .nav-files-container,
-body.is-mobile .workspace-drawer .view-content {
-  background-color: transparent !important;
+body:not(#dg).is-mobile .workspace-drawer-active-tab-container,
+body:not(#dg).is-mobile .workspace-drawer-tab-container,
+body:not(#dg).is-mobile .workspace-drawer-header,
+body:not(#dg).is-mobile .workspace-drawer-vault-actions,
+body:not(#dg).is-mobile .workspace-drawer .workspace-leaf,
+body:not(#dg).is-mobile .workspace-drawer .workspace-leaf-content,
+body:not(#dg).is-mobile .workspace-drawer .nav-header,
+body:not(#dg).is-mobile .workspace-drawer .nav-buttons-container,
+body:not(#dg).is-mobile .workspace-drawer .nav-files-container,
+body:not(#dg).is-mobile .workspace-drawer .view-content {
+  background-color: transparent;
 }
 body.is-mobile .mobile-navbar {
   background: color-mix(in srgb, var(--dg-solid) 90%, transparent);
@@ -1289,41 +1327,41 @@ body.is-phone .prompt {
 
 /* Obsidian gives windows, rows and the search field its own touch sizes on phones and tablets.
    They follow the corner setting instead. */
-body.is-mobile :is(.prompt, .suggestion-container, .menu, .popover) {
-  border-radius: var(--radius-l) !important;
+body:not(#dg).is-mobile :is(.prompt, .suggestion-container, .menu, .popover) {
+  border-radius: var(--radius-l);
 }
-body.is-mobile :is(.prompt, .suggestion-container) .suggestion-item,
-body.is-mobile .menu .menu-group {
-  border-radius: var(--radius-m) !important;
+body:not(#dg).is-mobile :is(.prompt, .suggestion-container) .suggestion-item,
+body:not(#dg).is-mobile .menu .menu-group {
+  border-radius: var(--radius-m);
 }
-body.is-mobile :is(.menu .menu-scroll, .prompt .prompt-results) {
-  border-radius: 0 !important;
+body:not(#dg).is-mobile :is(.menu .menu-scroll, .prompt .prompt-results) {
+  border-radius: 0;
 }
-body.is-tablet .menu .menu-item {
-  border-radius: var(--radius-m) !important;
+body:not(#dg).is-tablet .menu .menu-item {
+  border-radius: var(--radius-m);
 }
 /* On phones the rows of a group are joined into one box, so only its outer corners are rounded */
-body.is-phone .menu .menu-item {
-  border-radius: 0 !important;
+body:not(#dg).is-phone .menu .menu-item {
+  border-radius: 0;
 }
-body.is-phone .menu .menu-item:first-child {
-  border-top-left-radius: var(--radius-m) !important;
-  border-top-right-radius: var(--radius-m) !important;
+body:not(#dg).is-phone .menu .menu-item:first-child {
+  border-top-left-radius: var(--radius-m);
+  border-top-right-radius: var(--radius-m);
 }
-body.is-phone .menu .menu-item:last-child {
-  border-bottom-left-radius: var(--radius-m) !important;
-  border-bottom-right-radius: var(--radius-m) !important;
+body:not(#dg).is-phone .menu .menu-item:last-child {
+  border-bottom-left-radius: var(--radius-m);
+  border-bottom-right-radius: var(--radius-m);
 }
-body.is-tablet .prompt :is(.prompt-input-container, .prompt-input) {
-  border-radius: max(0px, var(--radius-l) - 1px) max(0px, var(--radius-l) - 1px) 0 0 !important;
+body:not(#dg).is-tablet .prompt :is(.prompt-input-container, .prompt-input) {
+  border-radius: max(0px, var(--radius-l) - 1px) max(0px, var(--radius-l) - 1px) 0 0;
 }
 /* Phone sheets touch the bottom of the screen, so only their top corners are rounded */
-body.is-phone .prompt,
-body.is-mobile .menu.mod-sheet {
-  border-radius: var(--dg-sheet-r) var(--dg-sheet-r) 0 0 !important;
+body:not(#dg).is-phone .prompt,
+body:not(#dg).is-mobile .menu.mod-sheet {
+  border-radius: var(--dg-sheet-r) var(--dg-sheet-r) 0 0;
 }
-body.is-phone .prompt :is(.prompt-input-container, .prompt-input) {
-  border-radius: var(--radius-m) !important;
+body:not(#dg).is-phone .prompt :is(.prompt-input-container, .prompt-input) {
+  border-radius: var(--radius-m);
 }
 
 /* iPad fix: on tablets the sidebars are drawers too (is-mobile + is-tablet), but they are
@@ -1338,6 +1376,9 @@ body.is-tablet {
   --dg-t-side-blur: 8px;
 }
 body.is-tablet .workspace-drawer {
+  border-color: var(--dg-border);
+}
+body:not(#dg).is-tablet .workspace-drawer {
   background:
     linear-gradient(
       color-mix(in srgb, var(--dg-panel-2) max(var(--dg-alpha), var(--dg-t-side-alpha)), transparent),
@@ -1346,20 +1387,21 @@ body.is-tablet .workspace-drawer {
     linear-gradient(
       color-mix(in srgb, var(--dg-dim-color) var(--dg-m-side-dim), transparent),
       color-mix(in srgb, var(--dg-dim-color) var(--dg-m-side-dim), transparent)
-    ) !important;
-  -webkit-backdrop-filter: blur(var(--dg-t-side-blur)) saturate(1.2) !important;
-  backdrop-filter: blur(var(--dg-t-side-blur)) saturate(1.2) !important;
-  border-color: var(--dg-border);
+    );
+  -webkit-backdrop-filter: blur(var(--dg-t-side-blur)) saturate(1.2);
+  backdrop-filter: blur(var(--dg-t-side-blur)) saturate(1.2);
 }
 body.is-tablet .workspace-drawer-inner {
-  background: transparent !important;
   animation: none;
 }
-body.is-tablet .workspace-drawer .workspace-tabs,
-body.is-tablet .workspace-drawer .workspace-split {
-  background: transparent !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+body:not(#dg).is-tablet .workspace-drawer-inner {
+  background: transparent;
+}
+body:not(#dg).is-tablet .workspace-drawer .workspace-tabs,
+body:not(#dg).is-tablet .workspace-drawer .workspace-split {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* ---------- 11. Accessibility fallbacks ---------- */
@@ -1381,12 +1423,12 @@ body.is-tablet .workspace-drawer .workspace-split {
    (about 43 MB apiece on a 5K screen). They added up to well over 1 GB, and once graphics memory ran out, parts of the window
    were left blank. The tint, borders, gaps, glow and round corners stay; the wallpaper just shows through unblurred.
    Phones and tablets are not affected. */
-body:not(.is-mobile) .workspace-tabs::before,
-body:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary),
-body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile,
-body:not(.is-mobile) .modal-bg {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+body:not(#dg):not(.is-mobile) .workspace-tabs::before,
+body:not(#dg):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary),
+body:not(#dg):not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile,
+body:not(#dg):not(.is-mobile) .modal-bg {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 body.dg-floating:not(.is-mobile) .workspace-tabs { overflow: visible; }
 body.dg-floating:not(.is-mobile) .workspace-tabs::before { border-radius: inherit; }
