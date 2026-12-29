@@ -10,6 +10,18 @@ A dark theme with see-through, floating panes over a wallpaper. Menus, dialogs a
 - Works on desktop, tablet and phone
 - Dark only: light mode uses the same dark palette
 
+## Use your own wallpaper
+
+The picture above is the built-in wallpaper. With the free companion plugin, [Dusk Glass Wallpaper](https://github.com/arnavratan/dusk-glass-wallpaper), you can upload any picture you like, and the theme's colours change to match it.
+
+| Desert dunes | Northern lights |
+|---|---|
+| ![Dusk Glass over desert dunes, with warm orange accents](images/dunes.png) | ![Dusk Glass over northern lights, with blue and green accents](images/aurora.png) |
+
+On a bright picture, the panes darken so text stays readable:
+
+![Dusk Glass over a bright morning sky](images/morning.png)
+
 ## Install
 
 In Obsidian, open **Settings → Appearance → Themes → Manage** and search for Dusk Glass.
