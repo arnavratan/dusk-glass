@@ -50,6 +50,10 @@ There are also switches for floating panes, the active pane glow, pill tabs and 
 
 None. The wallpaper is built into the theme file.
 
+## Support
+
+If you enjoy this theme, you can [buy me a coffee](https://buymeacoffee.com/arnavratan). It's free either way.
+
 ## License
 
 [MIT](LICENSE)
