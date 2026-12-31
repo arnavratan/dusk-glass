@@ -2,6 +2,8 @@
 
 A dark theme with see-through, floating panes over a wallpaper. Menus, dialogs and buttons stay near-solid so they are always readable.
 
+> **Want to change the wallpaper?** You need the free [Dusk Glass Wallpaper](https://community.obsidian.md/plugins/dusk-glass-wallpaper) plugin. Without it, the theme works fully but always shows its built-in silk wallpaper.
+
 ![Dusk Glass: notes on floating glass panes over a silk wallpaper](screenshot.png)
 
 - Floating panes with adjustable opacity, gap and glow
@@ -12,7 +14,7 @@ A dark theme with see-through, floating panes over a wallpaper. Menus, dialogs a
 
 ## Use your own wallpaper
 
-Add any picture with the free companion plugin, [Dusk Glass Wallpaper](https://github.com/arnavratan/dusk-glass-wallpaper). The accent, heading and link colours change to match it.
+The theme can't change its wallpaper by itself. Install the free companion plugin, [Dusk Glass Wallpaper](https://community.obsidian.md/plugins/dusk-glass-wallpaper), to add any picture. The accent, heading and link colours change to match it.
 
 ![Dusk Glass over an alpine sunrise, with violet and coral accents](assets/alpine.jpg)
 
@@ -27,7 +29,7 @@ In Obsidian, open **Settings → Appearance → Themes → Manage** and search f
 Two optional plugins, both under **Settings → Community plugins**:
 
 - **Style Settings** for the settings below
-- **Dusk Glass Wallpaper** to use your own picture as the wallpaper
+- **Dusk Glass Wallpaper**, needed only if you want to change the wallpaper
 
 ## Settings
 
