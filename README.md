@@ -1,5 +1,7 @@
 # Dusk Glass
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/arnavratan)
+
 A dark theme with see-through, floating panes over a wallpaper. Menus, dialogs and buttons stay near-solid so they are always readable.
 
 > **Want to change the wallpaper?** You need the free [Dusk Glass Wallpaper](https://community.obsidian.md/plugins/dusk-glass-wallpaper) plugin. Without it, the theme works fully but always shows its built-in silk wallpaper.
